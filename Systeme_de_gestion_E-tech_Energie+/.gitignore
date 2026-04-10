@@ -17,3 +17,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+
+# Dolt database files (added by bd init)
+.dolt/
+*.db
