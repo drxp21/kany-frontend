@@ -584,7 +584,7 @@ export default function Documents() {
                         <div className="flex items-center space-x-2">
                           <User className="h-4 w-4 text-gray-400" />
                           <span className="text-sm text-gray-900">
-                            {doc.client_prenom} {doc.client_nom}
+                            {doc.client ? `${doc.client.prenom || ''} ${doc.client.nom || ''}`.trim() : (doc.client_nom ? `${doc.client_prenom || ''} ${doc.client_nom || ''}`.trim() : 'Client inconnu')}
                           </span>
                         </div>
                       </td>
@@ -592,7 +592,7 @@ export default function Documents() {
                         <div className="flex items-center space-x-2">
                           <Calendar className="h-4 w-4 text-gray-400" />
                           <span className="text-sm text-gray-600">
-                            {new Date(doc.date_creation).toLocaleDateString('fr-FR')}
+                            {doc.date_creation ? new Date(doc.date_creation).toLocaleDateString('fr-FR') : '-'}
                           </span>
                         </div>
                       </td>
@@ -600,10 +600,9 @@ export default function Documents() {
                         <div className="flex items-center space-x-2">
                           <Euro className="h-4 w-4 text-gray-400" />
                           <span className="text-sm font-semibold text-gray-900">
-                            {parseFloat(doc.total).toLocaleString('fr-FR', {
-                              style: 'currency',
-                              currency: 'XOF',
-                            })}
+                            {typeof doc.total === 'number' && !isNaN(doc.total)
+                              ? doc.total.toLocaleString('fr-FR') + ' FCFA'
+                              : '-'}
                           </span>
                         </div>
                       </td>
@@ -1009,7 +1008,7 @@ export default function Documents() {
                     <div className="flex items-center space-x-2">
                       <User className="h-4 w-4 text-gray-400" />
                       <span className="text-sm text-gray-900">
-                        {selectedDocument.client_prenom} {selectedDocument.client_nom}
+                        {selectedDocument.client ? `${selectedDocument.client.prenom || ''} ${selectedDocument.client.nom || ''}`.trim() : (selectedDocument.client_nom ? `${selectedDocument.client_prenom || ''} ${selectedDocument.client_nom || ''}`.trim() : 'Client inconnu')}
                       </span>
                     </div>
                     {selectedDocument.client_email && (
@@ -1040,7 +1039,7 @@ export default function Documents() {
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Date:</span>
                       <span className="text-gray-900">
-                        {new Date(selectedDocument.date_creation).toLocaleDateString('fr-FR')}
+                        {selectedDocument.date_creation ? new Date(selectedDocument.date_creation).toLocaleDateString('fr-FR') : '-'}
                       </span>
                     </div>
                   </div>
@@ -1088,19 +1087,25 @@ export default function Documents() {
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">Sous-total:</span>
                     <span className="font-semibold text-gray-900">
-                      {parseFloat(selectedDocument.sous_total || 0).toFixed(2)}FCFA
+                      {typeof selectedDocument.sous_total === 'number' && !isNaN(selectedDocument.sous_total)
+                        ? selectedDocument.sous_total.toFixed(2) + ' FCFA'
+                        : '0.00 FCFA'}
                     </span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-600">TVA:</span>
                     <span className="font-semibold text-gray-900">
-                      {parseFloat(selectedDocument.montant_taxe || 0).toFixed(2)}FCFA
+                      {typeof selectedDocument.montant_taxe === 'number' && !isNaN(selectedDocument.montant_taxe)
+                        ? selectedDocument.montant_taxe.toFixed(2) + ' FCFA'
+                        : '0.00 FCFA'}
                     </span>
                   </div>
                   <div className="flex justify-between text-lg border-t border-gray-200 pt-2">
                     <span className="font-bold text-gray-900">Total:</span>
                     <span className="font-bold text-slate-600">
-                      {parseFloat(selectedDocument.total || 0).toFixed(2)}FCFA
+                      {typeof selectedDocument.total === 'number' && !isNaN(selectedDocument.total)
+                        ? selectedDocument.total.toFixed(2) + ' FCFA'
+                        : '0.00 FCFA'}
                     </span>
                   </div>
                 </div>
