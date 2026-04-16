@@ -204,10 +204,8 @@ export default function Documents() {
     }
 
     const line = {
-      product_id: parseInt(currentLine.product_id),
+      id_produit: parseInt(currentLine.product_id),
       quantite: parseInt(currentLine.quantite),
-      prix_unitaire: parseFloat(currentLine.prix_unitaire) || product.prix,
-      designation: product.nom,
     };
 
     setFormData({
@@ -290,12 +288,9 @@ export default function Documents() {
 
       const documentData = {
         type: formData.type,
-        client_id: parseInt(formData.client_id),
+        id_client: parseInt(formData.client_id),
         taux_taxe: formData.taux_taxe,
-        lignes: formData.lignes,
-        sous_total: subtotal,
-        montant_taxe: tax,
-        total: total,
+        produits: formData.lignes,
       };
 
       await createDocument(documentData);
