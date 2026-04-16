@@ -237,7 +237,7 @@ export default function Products() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center space-y-4">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-energy-600"></div>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-slate-900"></div>
           <p className="text-gray-600 font-medium">Chargement des produits...</p>
         </div>
       </div>
@@ -313,7 +313,7 @@ export default function Products() {
               placeholder="Rechercher des produits par nom, description ou référence..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
             />
           </div>
           <div className="flex items-center space-x-2">
@@ -332,7 +332,7 @@ export default function Products() {
       <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gradient-to-r from-gray-50 to-energy-50">
+            <thead className="bg-slate-50">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Name
@@ -375,8 +375,8 @@ export default function Products() {
                     >
                       <td className="px-6 py-4">
                         <div className="flex items-center space-x-3">
-                          <div className="bg-gradient-to-br from-energy-100 to-energy-200 p-2 rounded-lg">
-                            <Package className="h-5 w-5 text-energy-700" />
+                          <div className="bg-slate-100 p-2 rounded-lg">
+                            <Package className="h-5 w-5 text-slate-700" />
                           </div>
                           <div>
                             <p className="font-semibold text-gray-900">{product.nom}</p>
@@ -472,7 +472,7 @@ export default function Products() {
                         onClick={() => setCurrentPage(page)}
                         className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                           currentPage === page
-                            ? 'bg-energy-500 text-white'
+                            ? 'bg-slate-900 text-white'
                             : 'border border-gray-200 hover:bg-gray-50 text-gray-700'
                         }`}
                       >
@@ -533,7 +533,7 @@ export default function Products() {
                   onChange={handleInputChange}
                   rows={3}
                   placeholder="Entrez la description du produit (optionnel)"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200 resize-none"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200 resize-none"
                 />
               </div>
 
@@ -589,7 +589,7 @@ export default function Products() {
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-energy-500 to-energy-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 rounded-xl bg-slate-900 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>

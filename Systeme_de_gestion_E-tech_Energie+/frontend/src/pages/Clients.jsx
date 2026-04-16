@@ -240,7 +240,7 @@ export default function Clients() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center space-y-4">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-energy-600"></div>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-slate-900"></div>
           <p className="text-gray-600 font-medium">Chargement des clients...</p>
         </div>
       </div>
@@ -289,7 +289,7 @@ export default function Clients() {
               placeholder="Rechercher des clients par nom, email, téléphone ou adresse..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
             />
           </div>
           <div className="flex items-center space-x-2">
@@ -308,7 +308,7 @@ export default function Clients() {
       <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gradient-to-r from-gray-50 to-energy-50">
+            <thead className="bg-slate-50">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Nom
@@ -349,7 +349,7 @@ export default function Clients() {
                         <Avatar
                           size="md"
                           fallback={getInitials(client)}
-                          className="bg-gradient-to-br from-energy-500 to-energy-600"
+                          className="bg-slate-600"
                         />
                         <div>
                           <p className="font-semibold text-gray-900">
@@ -365,7 +365,7 @@ export default function Clients() {
                           <Mail className="h-4 w-4 text-gray-400 flex-shrink-0" />
                           <a
                             href={`mailto:${client.email}`}
-                            className="text-sm text-gray-600 hover:text-energy-600 transition-colors"
+                            className="text-sm text-gray-600 hover:text-slate-600 transition-colors"
                           >
                             {client.email}
                           </a>
@@ -380,7 +380,7 @@ export default function Clients() {
                           <Phone className="h-4 w-4 text-gray-400 flex-shrink-0" />
                           <a
                             href={`tel:${client.telephone}`}
-                            className="text-sm text-gray-600 hover:text-energy-600 transition-colors"
+                            className="text-sm text-gray-600 hover:text-slate-600 transition-colors"
                           >
                             {client.telephone}
                           </a>
@@ -469,7 +469,7 @@ export default function Clients() {
                         onClick={() => setCurrentPage(page)}
                         className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                           currentPage === page
-                            ? 'bg-energy-500 text-white'
+                            ? 'bg-slate-900 text-white'
                             : 'border border-gray-200 hover:bg-gray-50 text-gray-700'
                         }`}
                       >
@@ -564,7 +564,7 @@ export default function Clients() {
                   onChange={handleInputChange}
                   rows={3}
                   placeholder="Entrez l'adresse du client (optionnel)"
-                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200 resize-none"
+                  className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200 resize-none"
                 />
                 <p className="mt-1 text-xs text-gray-500">Optionnel</p>
               </div>
@@ -581,7 +581,7 @@ export default function Clients() {
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-energy-500 to-energy-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 rounded-xl bg-slate-900 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>
@@ -678,7 +678,7 @@ export default function Clients() {
                       className="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors"
                     >
                       <div className="flex items-center space-x-3">
-                        <FileText className="h-5 w-5 text-energy-600" />
+                        <FileText className="h-5 w-5 text-slate-600" />
                         <div>
                           <p className="font-medium text-gray-900">{doc.nom}</p>
                           <p className="text-xs text-gray-500">

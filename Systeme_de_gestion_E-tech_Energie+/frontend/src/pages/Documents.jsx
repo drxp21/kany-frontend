@@ -416,7 +416,7 @@ export default function Documents() {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="text-center space-y-4">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-energy-600"></div>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-slate-900"></div>
           <p className="text-gray-600 font-medium">Loading documents...</p>
         </div>
       </div>
@@ -467,7 +467,7 @@ export default function Documents() {
                   onClick={() => setActiveFilter(filter)}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     activeFilter === filter
-                      ? 'bg-energy-500 text-white'
+                      ? 'bg-slate-900 text-white'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                   }`}
                 >
@@ -497,7 +497,7 @@ export default function Documents() {
             placeholder="Rechercher des documents par référence, client ou type..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
           />
         </div>
       </div>
@@ -506,7 +506,7 @@ export default function Documents() {
       <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gradient-to-r from-gray-50 to-energy-50">
+            <thead className="bg-slate-50">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Référence
@@ -694,7 +694,7 @@ export default function Documents() {
                         onClick={() => setCurrentPage(page)}
                         className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 ${
                           currentPage === page
-                            ? 'bg-energy-500 text-white'
+                            ? 'bg-slate-900 text-white'
                             : 'border border-gray-200 hover:bg-gray-50 text-gray-700'
                         }`}
                       >
@@ -742,7 +742,7 @@ export default function Documents() {
                     name="type"
                     value={formData.type}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
                   >
                     <option value="devis">Devis</option>
                     <option value="facture">Facture</option>
@@ -758,7 +758,7 @@ export default function Documents() {
                     name="client_id"
                     value={formData.client_id}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-2.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200 ${
+                    className={`w-full px-4 py-2.5 rounded-lg border focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200 ${
                       formErrors.client_id ? 'border-red-300' : 'border-gray-300'
                     }`}
                   >
@@ -784,7 +784,7 @@ export default function Documents() {
                     value={formData.taux_taxe}
                     onChange={handleInputChange}
                     step="0.01"
-                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
                   />
                 </div>
               </div>
@@ -816,7 +816,7 @@ export default function Documents() {
                           });
                         }
                       }}
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
                     >
                       <option value="">Select a product</option>
                       {products.map((product) => (
@@ -837,7 +837,7 @@ export default function Documents() {
                       value={currentLine.quantite}
                       onChange={handleLineInputChange}
                       min="1"
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
                     />
                   </div>
 
@@ -852,7 +852,7 @@ export default function Documents() {
                       onChange={handleLineInputChange}
                       step="0.01"
                       min="0"
-                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
+                      className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -860,7 +860,7 @@ export default function Documents() {
                 <button
                   type="button"
                   onClick={handleAddLine}
-                  className="w-full py-2.5 rounded-lg border-2 border-dashed border-gray-300 hover:border-energy-500 hover:bg-energy-50 transition-all duration-200 text-gray-700 hover:text-energy-700 font-medium flex items-center justify-center space-x-2"
+                  className="w-full py-2.5 rounded-lg border-2 border-dashed border-gray-300 hover:border-slate-500 hover:bg-slate-50 transition-all duration-200 text-gray-700 hover:text-slate-700 font-medium flex items-center justify-center space-x-2"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add Product</span>
@@ -935,7 +935,7 @@ export default function Documents() {
                     </div>
                     <div className="flex justify-between text-lg border-t border-gray-200 pt-2">
                       <span className="font-bold text-gray-900">Total:</span>
-                      <span className="font-bold text-energy-600">
+                      <span className="font-bold text-slate-600">
                         {calculateTotals().total.toFixed(2)}FCFA
                       </span>
                     </div>
@@ -959,7 +959,7 @@ export default function Documents() {
               <button
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-energy-500 to-energy-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 rounded-xl bg-slate-900 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>
@@ -1099,7 +1099,7 @@ export default function Documents() {
                   </div>
                   <div className="flex justify-between text-lg border-t border-gray-200 pt-2">
                     <span className="font-bold text-gray-900">Total:</span>
-                    <span className="font-bold text-energy-600">
+                    <span className="font-bold text-slate-600">
                       {parseFloat(selectedDocument.total || 0).toFixed(2)}FCFA
                     </span>
                   </div>
@@ -1112,7 +1112,7 @@ export default function Documents() {
                 <button
                   onClick={() => handleValidate(selectedDocument)}
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-6 py-2.5 rounded-xl bg-emerald-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>
@@ -1131,7 +1131,7 @@ export default function Documents() {
                 <button
                   onClick={() => handleConvertToInvoice(selectedDocument)}
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-purple-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-6 py-2.5 rounded-xl bg-purple-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {submitting ? (
                     <>
@@ -1149,7 +1149,7 @@ export default function Documents() {
               <button
                 onClick={() => handleDownloadPDF(selectedDocument)}
                 disabled={submitting}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 rounded-xl bg-green-600 text-white hover:shadow-lg transition-all duration-200 font-medium flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>
