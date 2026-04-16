@@ -183,31 +183,26 @@ export default function Documents() {
     }
   };
 
-  // Handle line input change
-  const handleLineInputChange = (e) => {
-    const { name, value } = e.target;
-    setCurrentLine({
-      ...currentLine,
-      [name]: value,
-    });
-  };
-
   // Add line to document
   const handleAddLine = () => {
-    if (!currentLine.product_id) {
+    const productId = parseInt(currentLine.product_id);
+    if (!productId || isNaN(productId)) {
       return;
     }
 
-    const product = products.find((p) => p.id === parseInt(currentLine.product_id));
+    const product = products.find((p) => p.id === productId);
     if (!product) {
       return;
     }
 
+    const quantite = parseInt(currentLine.quantite) || 1;
+    const prix_unitaire = parseFloat(currentLine.prix_unitaire) || product.prix || 0;
+
     const line = {
-      id_produit: parseInt(currentLine.product_id),
+      id_produit: productId,
       designation: product.nom,
-      quantite: parseInt(currentLine.quantite) || 1,
-      prix_unitaire: parseFloat(currentLine.prix_unitaire) || product.prix || 0,
+      quantite: quantite,
+      prix_unitaire: prix_unitaire,
     };
 
     setFormData({
@@ -220,6 +215,27 @@ export default function Documents() {
       quantite: 1,
       prix_unitaire: 0,
     });
+  };
+
+  // Handle selecting a product from dropdown
+  const handleProductSelect = (e) => {
+    const productId = e.target.value;
+    const product = products.find((p) => p.id === parseInt(productId));
+
+    setCurrentLine({
+      product_id: productId,
+      quantite: 1,
+      prix_unitaire: product ? product.prix : 0,
+    });
+  };
+
+  // Handle quantity or price input change
+  const handleLineInputChange = (e) => {
+    const { name, value } = e.target;
+    setCurrentLine((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   // Remove line from document
@@ -791,7 +807,7 @@ export default function Documents() {
 
               {/* Add Products */}
               <div className="border border-gray-200 rounded-xl p-4">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Add Products</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Produits</h3>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
                   <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">
@@ -799,23 +815,7 @@ export default function Documents() {
                     </label>
                     <select
                       value={currentLine.product_id}
-                      onChange={(e) => {
-                        const product = products.find((p) => p.id === parseInt(e.target.value));
-                        handleLineInputChange({
-                          target: {
-                            name: 'product_id',
-                            value: e.target.value,
-                          },
-                        });
-                        if (product) {
-                          handleLineInputChange({
-                            target: {
-                              name: 'prix_unitaire',
-                              value: product.prix,
-                            },
-                          });
-                        }
-                      }}
+                      onChange={handleProductSelect}
                       className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent transition-all duration-200"
                     >
                       <option value="">Select a product</option>
@@ -860,10 +860,10 @@ export default function Documents() {
                 <button
                   type="button"
                   onClick={handleAddLine}
-                  className="w-full py-2.5 rounded-lg border-2 border-dashed border-gray-300 hover:border-slate-500 hover:bg-slate-50 transition-all duration-200 text-gray-700 hover:text-slate-700 font-medium flex items-center justify-center space-x-2"
+                  className="w-full py-2.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-colors font-medium flex items-center justify-center space-x-2"
                 >
                   <Plus className="h-4 w-4" />
-                  <span>Add Product</span>
+                  <span>Ajouter</span>
                 </button>
               </div>
 
