@@ -65,7 +65,7 @@ export default function Products() {
       }
     } catch (err) {
       console.error('Error fetching products:', err);
-      setError('Failed to load products. Please try again.');
+      setError('Échec du chargement des produits. Veuillez réessayer.');
       setProducts([]);
       setFilteredProducts([]);
     } finally {
@@ -204,7 +204,7 @@ export default function Products() {
       await fetchProducts();
     } catch (err) {
       console.error('Error saving product:', err);
-      setError(err.response?.data?.message || 'Failed to save product. Please try again.');
+      setError(err.response?.data?.message || 'Échec de l\'enregistrement du produit. Veuillez réessayer.');
     } finally {
       setSubmitting(false);
     }
@@ -220,7 +220,7 @@ export default function Products() {
       await fetchProducts();
     } catch (err) {
       console.error('Error deleting product:', err);
-      setError(err.response?.data?.message || 'Failed to delete product. Please try again.');
+      setError(err.response?.data?.message || 'Échec de la suppression du produit. Veuillez réessayer.');
     } finally {
       setSubmitting(false);
     }
@@ -238,7 +238,7 @@ export default function Products() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center space-y-4">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-energy-600"></div>
-          <p className="text-gray-600 font-medium">Loading products...</p>
+          <p className="text-gray-600 font-medium">Chargement des produits...</p>
         </div>
       </div>
     );
@@ -249,7 +249,7 @@ export default function Products() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Products</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Produits</h1>
           <p className="mt-2 text-gray-600">Manage your product catalog</p>
         </div>
         <button
@@ -257,7 +257,7 @@ export default function Products() {
           className="bg-gradient-to-r from-energy-500 to-energy-600 text-white px-6 py-3 rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-200 flex items-center space-x-2"
         >
           <Plus className="h-5 w-5" />
-          <span>Add Product</span>
+          <span>Ajouter un Produit</span>
         </button>
       </div>
 
@@ -310,7 +310,7 @@ export default function Products() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search products by name, description, or reference..."
+              placeholder="Rechercher des produits par nom, description ou référence..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
@@ -322,7 +322,7 @@ export default function Products() {
               className="flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-gray-700"
             >
               <RefreshCw className="h-4 w-4" />
-              <span className="text-sm font-medium">Refresh</span>
+              <span className="text-sm font-medium">Actualiser</span>
             </button>
           </div>
         </div>
@@ -359,7 +359,7 @@ export default function Products() {
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center">
                     <Package className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-gray-500 font-medium">No products found</p>
+                    <p className="text-gray-500 font-medium">Aucun produit trouvé</p>
                     <p className="text-gray-400 text-sm mt-1">
                       {searchQuery ? 'Try a different search term' : 'Add your first product to get started'}
                     </p>
@@ -380,7 +380,7 @@ export default function Products() {
                           </div>
                           <div>
                             <p className="font-semibold text-gray-900">{product.nom}</p>
-                            <p className="text-xs text-gray-500">Ref: {product.reference || 'N/A'}</p>
+                            <p className="text-xs text-gray-500">Réf: {product.reference || 'N/A'}</p>
                           </div>
                         </div>
                       </td>
@@ -440,9 +440,9 @@ export default function Products() {
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
             <div className="text-sm text-gray-600">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to{' '}
-              {Math.min(currentPage * itemsPerPage, filteredProducts.length)} of{' '}
-              {filteredProducts.length} products
+              Affichage de {(currentPage - 1) * itemsPerPage + 1} à{' '}
+              {Math.min(currentPage * itemsPerPage, filteredProducts.length)} sur{' '}
+              {filteredProducts.length} produits
             </div>
             <div className="flex items-center space-x-2">
               <button
@@ -501,7 +501,7 @@ export default function Products() {
             <div className="p-6 border-b border-gray-100">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-bold text-gray-900">
-                  {modalMode === 'create' ? 'Add New Product' : 'Edit Product'}
+                  {modalMode === 'create' ? 'Ajouter un Nouveau Produit' : 'Modifier le Produit'}
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
@@ -514,12 +514,12 @@ export default function Products() {
 
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <Input
-                label="Product Name *"
+                label="Nom du Produit *"
                 name="nom"
                 value={formData.nom}
                 onChange={handleInputChange}
                 error={formErrors.nom}
-                placeholder="Enter product name"
+                placeholder="Entrez le nom du produit"
                 required
               />
 
@@ -532,7 +532,7 @@ export default function Products() {
                   value={formData.description}
                   onChange={handleInputChange}
                   rows={3}
-                  placeholder="Enter product description (optional)"
+                  placeholder="Entrez la description du produit (optionnel)"
                   className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200 resize-none"
                 />
               </div>
@@ -565,7 +565,7 @@ export default function Products() {
               </div>
 
               <Input
-                label="Alert Threshold *"
+                label="Seuil d'Alerte *"
                 name="seuilAlerte"
                 type="number"
                 min="0"
@@ -574,7 +574,7 @@ export default function Products() {
                 error={formErrors.seuilAlerte}
                 placeholder="10"
                 required
-                helperText="Show warning when stock falls below this value"
+                helperText="Afficher l'alerte lorsque le stock est inférieur à cette valeur"
               />
             </form>
 
@@ -599,7 +599,7 @@ export default function Products() {
                 ) : (
                   <>
                     <Save className="h-4 w-4" />
-                    <span>{modalMode === 'create' ? 'Add Product' : 'Save Changes'}</span>
+                    <span>{modalMode === 'create' ? 'Ajouter' : 'Enregistrer'}</span>
                   </>
                 )}
               </button>
@@ -619,14 +619,14 @@ export default function Products() {
                   <AlertTriangle className="h-6 w-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">Delete Product</h3>
+                  <h3 className="text-lg font-bold text-gray-900">Supprimer le Produit</h3>
                   <p className="text-sm text-gray-600">
-                    Are you sure you want to delete "{deleteConfirm.nom}"?
+                    Êtes-vous sûr de vouloir supprimer "{deleteConfirm.nom}" ?
                   </p>
                 </div>
               </div>
               <p className="text-sm text-gray-600 mb-6">
-                This action cannot be undone. All data associated with this product will be permanently removed.
+                Cette action est irréversible. Toutes les données associées à ce produit seront définitivement supprimées.
               </p>
               <div className="flex items-center justify-end space-x-3">
                 <button
@@ -643,12 +643,12 @@ export default function Products() {
                   {submitting ? (
                     <>
                       <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
-                      <span>Deleting...</span>
+                      <span>Suppression...</span>
                     </>
                   ) : (
                     <>
                       <Trash2 className="h-4 w-4" />
-                      <span>Delete</span>
+                      <span>Supprimer</span>
                     </>
                   )}
                 </button>
