@@ -14,8 +14,6 @@ import {
   Bell,
   Search,
   ChevronDown,
-  Sun,
-  Moon,
   Shield,
   Activity,
   TrendingUp,
@@ -26,7 +24,6 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -43,10 +40,6 @@ export default function Layout() {
   const handleLogout = async () => {
     await logout();
     navigate('/login');
-  };
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
   };
 
   const navigation = [
@@ -92,7 +85,7 @@ export default function Layout() {
   };
 
   return (
-    <div className={`min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-primary-50 transition-colors duration-500 ${darkMode ? 'dark' : ''}`}>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50 to-primary-50 transition-colors duration-500">
       {/* Animated background elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary-400/10 rounded-full blur-3xl animate-pulse" />
@@ -294,19 +287,6 @@ export default function Layout() {
 
             {/* Right: Actions */}
             <div className="flex items-center space-x-3">
-              {/* Theme toggle with enhanced effect */}
-              <button
-                onClick={toggleDarkMode}
-                className="p-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:scale-105 transition-all duration-200 relative overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-primary-500 to-energy-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-                {darkMode ? (
-                  <Sun className="h-5 w-5 relative z-10 group-hover:rotate-45 transition-transform duration-300" />
-                ) : (
-                  <Moon className="h-5 w-5 relative z-10 group-hover:-rotate-12 transition-transform duration-300" />
-                )}
-              </button>
-
               {/* Notifications with badge */}
               <div className="relative">
                 <button
