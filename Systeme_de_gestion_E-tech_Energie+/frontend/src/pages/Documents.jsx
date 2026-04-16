@@ -384,22 +384,22 @@ export default function Documents() {
   };
 
   // Handle download PDF
-  const handleDownloadPDF = async (document) => {
+  const handleDownloadPDF = async (doc) => {
     try {
       setSubmitting(true);
       setError(null);
-      const pdfBlob = await generatePDF(document.id);
+      const pdfBlob = await generatePDF(doc.id);
       const url = window.URL.createObjectURL(new Blob([pdfBlob]));
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', `${document.reference}.pdf`);
+      link.setAttribute('download', `${doc.reference}.pdf`);
       document.body.appendChild(link);
       link.click();
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
       console.error('Error downloading PDF:', err);
-      setError('Failed to download PDF.');
+      setError('Échec du téléchargement du PDF.');
     } finally {
       setSubmitting(false);
     }
