@@ -231,10 +231,10 @@ export default function Documents() {
   // Calculate totals
   const calculateTotals = () => {
     const subtotal = formData.lignes.reduce(
-      (sum, line) => sum + line.prix_unitaire * line.quantite,
+      (sum, line) => sum + (line.prix_unitaire || 0) * (line.quantite || 0),
       0
     );
-    const tax = subtotal * (formData.taux_taxe / 100);
+    const tax = subtotal * ((formData.taux_taxe || 0) / 100);
     const total = subtotal + tax;
     return { subtotal, tax, total };
   };
@@ -819,7 +819,7 @@ export default function Documents() {
                       <option value="">Select a product</option>
                       {products.map((product) => (
                         <option key={product.id} value={product.id}>
-                          {product.nom} - {parseFloat(product.prix).toFixed(2)}FCFA
+                          {product.nom} - {parseFloat(product.prix || 0).toFixed(2)}FCFA
                         </option>
                       ))}
                     </select>
@@ -894,10 +894,10 @@ export default function Documents() {
                           <td className="px-4 py-3 text-sm text-gray-900">{line.designation}</td>
                           <td className="px-4 py-3 text-sm text-gray-600">{line.quantite}</td>
                           <td className="px-4 py-3 text-sm text-gray-600">
-                            {parseFloat(line.prix_unitaire).toFixed(2)}FCFA
+                            {parseFloat(line.prix_unitaire || 0).toFixed(2)}FCFA
                           </td>
                           <td className="px-4 py-3 text-sm font-semibold text-gray-900">
-                            {(line.quantite * line.prix_unitaire).toFixed(2)}FCFA
+                            {((line.quantite || 0) * (line.prix_unitaire || 0)).toFixed(2)}FCFA
                           </td>
                           <td className="px-4 py-3 text-right">
                             <button
@@ -1070,10 +1070,10 @@ export default function Documents() {
                         <td className="px-4 py-3 text-sm text-gray-900">{line.designation}</td>
                         <td className="px-4 py-3 text-sm text-gray-600">{line.quantite}</td>
                         <td className="px-4 py-3 text-sm text-gray-600">
-                          {parseFloat(line.prix_unitaire).toFixed(2)}FCFA
+                          {parseFloat(line.prix_unitaire || 0).toFixed(2)}FCFA
                         </td>
                         <td className="px-4 py-3 text-sm font-semibold text-gray-900">
-                          {(line.quantite * line.prix_unitaire).toFixed(2)}FCFA
+                          {((line.quantite || 0) * (line.prix_unitaire || 0)).toFixed(2)}FCFA
                         </td>
                       </tr>
                     ))}
