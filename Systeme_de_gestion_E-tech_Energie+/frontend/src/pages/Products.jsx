@@ -250,7 +250,7 @@ export default function Products() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Produits</h1>
-          <p className="mt-2 text-gray-600">Manage your product catalog</p>
+          <p className="mt-2 text-gray-600">Gérez votre catalogue de produits</p>
         </div>
         <button
           onClick={handleCreate}

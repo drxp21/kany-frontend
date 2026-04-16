@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { getProducts } from '../api/products';
 import { getClients } from '../api/clients';
 import { getDocuments } from '../api/documents';
-import { Package, Users, FileText, TrendingUp } from 'lucide-react';
+import { Package, Users, FileText, TrendingUp, Plus } from 'lucide-react';
 
 export default function Dashboard() {
   const [data, setData] = useState({ products: 0, clients: 0, documents: 0 });
@@ -102,7 +102,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="p-6 rounded-xl bg-white border border-slate-200">
           <h3 className="text-sm font-semibold text-slate-900 mb-4">Actions Rapides</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             <a
               href="/products"
               className="flex items-center justify-center px-4 py-3 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition-colors"
@@ -116,6 +116,13 @@ export default function Dashboard() {
             >
               <Users className="h-4 w-4 mr-2" />
               Nouveau Client
+            </a>
+            <a
+              href="/documents"
+              className="flex items-center justify-center px-4 py-3 rounded-lg bg-amber-500 text-white text-sm font-medium hover:bg-amber-600 transition-colors"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Nouveau Document
             </a>
           </div>
         </div>

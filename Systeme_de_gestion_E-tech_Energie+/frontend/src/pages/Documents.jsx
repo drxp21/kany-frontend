@@ -427,14 +427,14 @@ export default function Documents() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Documents</h1>
-          <p className="mt-2 text-gray-600">Manage your quotes, invoices, and delivery notes</p>
+          <p className="mt-2 text-gray-600">Gérez vos devis, factures et bons de livraison</p>
         </div>
         <button
           onClick={handleCreate}
           className="bg-gradient-to-r from-energy-500 to-energy-600 text-white px-6 py-3 rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-200 flex items-center space-x-2"
         >
           <Plus className="h-5 w-5" />
-          <span>New Document</span>
+          <span>Nouveau Document</span>
         </button>
       </div>
 
@@ -480,7 +480,7 @@ export default function Documents() {
               className="flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-gray-700"
             >
               <RefreshCw className="h-4 w-4" />
-              <span className="text-sm font-medium">Refresh</span>
+              <span className="text-sm font-medium">Actualiser</span>
             </button>
           </div>
         </div>
@@ -492,7 +492,7 @@ export default function Documents() {
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
           <input
             type="text"
-            placeholder="Search documents by reference, client, or type..."
+            placeholder="Rechercher des documents par référence, client ou type..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
@@ -660,8 +660,8 @@ export default function Documents() {
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
             <div className="text-sm text-gray-600">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to{' '}
-              {Math.min(currentPage * itemsPerPage, filteredDocuments.length)} of{' '}
+              Affichage de {(currentPage - 1) * itemsPerPage + 1} à{' '}
+              {Math.min(currentPage * itemsPerPage, filteredDocuments.length)} sur{' '}
               {filteredDocuments.length} documents
             </div>
             <div className="flex items-center space-x-2">
