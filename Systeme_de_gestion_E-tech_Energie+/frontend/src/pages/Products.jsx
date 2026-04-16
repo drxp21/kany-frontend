@@ -254,7 +254,7 @@ export default function Products() {
         </div>
         <button
           onClick={handleCreate}
-          className="bg-gradient-to-r from-energy-500 to-energy-600 text-white px-6 py-3 rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-200 flex items-center space-x-2"
+          className="bg-slate-900 text-white px-6 py-3 rounded-xl hover:bg-slate-800 transition-colors flex items-center space-x-2"
         >
           <Plus className="h-5 w-5" />
           <span>Ajouter un Produit</span>
