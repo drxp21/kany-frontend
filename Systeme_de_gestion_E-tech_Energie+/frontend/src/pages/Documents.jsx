@@ -205,7 +205,9 @@ export default function Documents() {
 
     const line = {
       id_produit: parseInt(currentLine.product_id),
-      quantite: parseInt(currentLine.quantite),
+      designation: product.nom,
+      quantite: parseInt(currentLine.quantite) || 1,
+      prix_unitaire: parseFloat(currentLine.prix_unitaire) || product.prix || 0,
     };
 
     setFormData({
