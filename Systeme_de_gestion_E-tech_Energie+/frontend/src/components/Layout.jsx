@@ -11,7 +11,6 @@ import {
   Menu,
   X,
   Zap,
-  Bell,
   Search,
   ChevronDown,
   Shield,
@@ -24,7 +23,6 @@ export default function Layout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -287,49 +285,6 @@ export default function Layout() {
 
             {/* Right: Actions */}
             <div className="flex items-center space-x-3">
-              {/* Notifications with badge */}
-              <div className="relative">
-                <button
-                  onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  className="p-2 rounded-lg text-gray-600 hover:bg-gray-100 hover:scale-105 transition-all duration-200 relative overflow-hidden group"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary-500 to-energy-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-                  <Bell className="h-5 w-5 relative z-10 group-hover:animate-ring" />
-                  <span className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-white animate-pulse" />
-                </button>
-
-                {/* Enhanced Notifications dropdown */}
-                {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 rounded-xl shadow-2xl bg-white border border-gray-100 py-2 z-50 animate-slide-down">
-                    <div className="px-4 py-3 border-b border-gray-100 bg-gradient-to-r from-primary-50 to-energy-50">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-semibold text-gray-900">Notifications</h3>
-                        <span className="px-2 py-0.5 rounded-full bg-primary-100 text-primary-700 text-xs font-medium">3 new</span>
-                      </div>
-                    </div>
-                    <div className="py-2 max-h-64 overflow-y-auto">
-                      <div className="px-4 py-3 hover:bg-gray-50 transition-colors cursor-pointer border-l-2 border-primary-500 bg-primary-50/30">
-                        <p className="text-sm font-medium text-gray-900">New client registered</p>
-                        <p className="text-xs text-gray-500 mt-1">2 minutes ago</p>
-                      </div>
-                      <div className="px-4 py-3 hover:bg-gray-50 transition-colors cursor-pointer">
-                        <p className="text-sm font-medium text-gray-900">Order confirmed</p>
-                        <p className="text-xs text-gray-500 mt-1">1 hour ago</p>
-                      </div>
-                      <div className="px-4 py-3 hover:bg-gray-50 transition-colors cursor-pointer">
-                        <p className="text-sm font-medium text-gray-900">System update available</p>
-                        <p className="text-xs text-gray-500 mt-1">3 hours ago</p>
-                      </div>
-                    </div>
-                    <div className="px-4 py-2 border-t border-gray-100">
-                      <button className="text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors">
-                        View all notifications
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-
               {/* Enhanced User menu */}
               <div className="relative">
                 <button
