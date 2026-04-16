@@ -507,7 +507,7 @@ export default function Documents() {
             <thead className="bg-gradient-to-r from-gray-50 to-energy-50">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Reference
+                  Référence
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Type
@@ -584,7 +584,7 @@ export default function Documents() {
                           <span className="text-sm font-semibold text-gray-900">
                             {parseFloat(doc.total).toLocaleString('fr-FR', {
                               style: 'currency',
-                              currency: 'EUR',
+                              currency: 'XOF',
                             })}
                           </span>
                         </div>
@@ -774,7 +774,7 @@ export default function Documents() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                    Tax Rate (%)
+                    Taux de TVA (%)
                   </label>
                   <input
                     type="number"
@@ -819,7 +819,7 @@ export default function Documents() {
                       <option value="">Select a product</option>
                       {products.map((product) => (
                         <option key={product.id} value={product.id}>
-                          {product.nom} - {parseFloat(product.prix).toFixed(2)}€
+                          {product.nom} - {parseFloat(product.prix).toFixed(2)}FCFA
                         </option>
                       ))}
                     </select>
@@ -827,7 +827,7 @@ export default function Documents() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                      Quantity *
+                      Quantité *
                     </label>
                     <input
                       type="number"
@@ -841,7 +841,7 @@ export default function Documents() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                      Unit Price (€)
+                      Prix Unitaire (FCFA)
                     </label>
                     <input
                       type="number"
@@ -878,7 +878,7 @@ export default function Documents() {
                           Quantity
                         </th>
                         <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase">
-                          Unit Price
+                          Prix Unitaire
                         </th>
                         <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase">
                           Total
@@ -894,10 +894,10 @@ export default function Documents() {
                           <td className="px-4 py-3 text-sm text-gray-900">{line.designation}</td>
                           <td className="px-4 py-3 text-sm text-gray-600">{line.quantite}</td>
                           <td className="px-4 py-3 text-sm text-gray-600">
-                            {parseFloat(line.prix_unitaire).toFixed(2)}€
+                            {parseFloat(line.prix_unitaire).toFixed(2)}FCFA
                           </td>
                           <td className="px-4 py-3 text-sm font-semibold text-gray-900">
-                            {(line.quantite * line.prix_unitaire).toFixed(2)}€
+                            {(line.quantite * line.prix_unitaire).toFixed(2)}FCFA
                           </td>
                           <td className="px-4 py-3 text-right">
                             <button
@@ -920,21 +920,21 @@ export default function Documents() {
                 <div className="flex justify-end">
                   <div className="w-full md:w-1/3 space-y-2">
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Subtotal:</span>
+                      <span className="text-gray-600">Sous-total:</span>
                       <span className="font-semibold text-gray-900">
-                        {calculateTotals().subtotal.toFixed(2)}€
+                        {calculateTotals().subtotal.toFixed(2)}FCFA
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Tax ({formData.taux_taxe}%):</span>
+                      <span className="text-gray-600">TVA ({formData.taux_taxe}%):</span>
                       <span className="font-semibold text-gray-900">
-                        {calculateTotals().tax.toFixed(2)}€
+                        {calculateTotals().tax.toFixed(2)}FCFA
                       </span>
                     </div>
                     <div className="flex justify-between text-lg border-t border-gray-200 pt-2">
                       <span className="font-bold text-gray-900">Total:</span>
                       <span className="font-bold text-energy-600">
-                        {calculateTotals().total.toFixed(2)}€
+                        {calculateTotals().total.toFixed(2)}FCFA
                       </span>
                     </div>
                   </div>
@@ -1032,7 +1032,7 @@ export default function Documents() {
                       </Badge>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Tax Rate:</span>
+                      <span className="text-gray-600">Taux de TVA:</span>
                       <span className="text-gray-900">{selectedDocument.taux_taxe}%</span>
                     </div>
                     <div className="flex justify-between text-sm">
@@ -1057,7 +1057,7 @@ export default function Documents() {
                         Quantity
                       </th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase">
-                        Unit Price
+                        Prix Unitaire
                       </th>
                       <th className="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase">
                         Total
@@ -1070,10 +1070,10 @@ export default function Documents() {
                         <td className="px-4 py-3 text-sm text-gray-900">{line.designation}</td>
                         <td className="px-4 py-3 text-sm text-gray-600">{line.quantite}</td>
                         <td className="px-4 py-3 text-sm text-gray-600">
-                          {parseFloat(line.prix_unitaire).toFixed(2)}€
+                          {parseFloat(line.prix_unitaire).toFixed(2)}FCFA
                         </td>
                         <td className="px-4 py-3 text-sm font-semibold text-gray-900">
-                          {(line.quantite * line.prix_unitaire).toFixed(2)}€
+                          {(line.quantite * line.prix_unitaire).toFixed(2)}FCFA
                         </td>
                       </tr>
                     ))}
@@ -1084,21 +1084,21 @@ export default function Documents() {
               <div className="flex justify-end">
                 <div className="w-full md:w-1/3 space-y-2 bg-gray-50 rounded-lg p-4">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Subtotal:</span>
+                    <span className="text-gray-600">Sous-total:</span>
                     <span className="font-semibold text-gray-900">
-                      {parseFloat(selectedDocument.sous_total || 0).toFixed(2)}€
+                      {parseFloat(selectedDocument.sous_total || 0).toFixed(2)}FCFA
                     </span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Tax:</span>
+                    <span className="text-gray-600">TVA:</span>
                     <span className="font-semibold text-gray-900">
-                      {parseFloat(selectedDocument.montant_taxe || 0).toFixed(2)}€
+                      {parseFloat(selectedDocument.montant_taxe || 0).toFixed(2)}FCFA
                     </span>
                   </div>
                   <div className="flex justify-between text-lg border-t border-gray-200 pt-2">
                     <span className="font-bold text-gray-900">Total:</span>
                     <span className="font-bold text-energy-600">
-                      {parseFloat(selectedDocument.total || 0).toFixed(2)}€
+                      {parseFloat(selectedDocument.total || 0).toFixed(2)}FCFA
                     </span>
                   </div>
                 </div>

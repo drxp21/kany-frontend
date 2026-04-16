@@ -97,11 +97,11 @@ export default function Products() {
   // Get stock status
   const getStockStatus = (product) => {
     if (product.stock === 0) {
-      return { label: 'Out of Stock', variant: 'danger' };
+      return { label: 'Rupture de stock', variant: 'danger' };
     } else if (product.stock <= product.seuilAlerte) {
-      return { label: 'Low Stock', variant: 'warning' };
+      return { label: 'Stock bas', variant: 'warning' };
     } else {
-      return { label: 'In Stock', variant: 'success' };
+      return { label: 'En stock', variant: 'success' };
     }
   };
 
@@ -130,7 +130,7 @@ export default function Products() {
     }
 
     if (!formData.prix || parseFloat(formData.prix) <= 0) {
-      errors.prix = 'Price must be a positive number';
+      errors.prix = 'Le prix doit être un nombre positif';
     }
 
     if (!formData.stock || parseInt(formData.stock) < 0) {
@@ -283,8 +283,8 @@ export default function Products() {
             <div className="flex items-center space-x-3">
               <AlertTriangle className="h-5 w-5 text-orange-600 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold text-gray-900">Low Stock Alert</h3>
-                <p className="text-sm text-gray-600">{lowStockProducts.length} products need attention</p>
+                <h3 className="font-semibold text-gray-900">Alerte Stock Bas</h3>
+                <p className="text-sm text-gray-600">{lowStockProducts.length} produits nécessitent attention</p>
               </div>
             </div>
           </div>
@@ -296,7 +296,7 @@ export default function Products() {
             ))}
             {lowStockProducts.length > 5 && (
               <Badge variant="warning" className="text-xs">
-                +{lowStockProducts.length - 5} more
+                +{lowStockProducts.length - 5} de plus
               </Badge>
             )}
           </div>
@@ -341,13 +341,13 @@ export default function Products() {
                   Description
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Price
+                  Prix
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Stock
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Status
+                  Statut
                 </th>
                 <th className="px-6 py-4 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Actions
@@ -393,7 +393,7 @@ export default function Products() {
                         <p className="text-sm font-semibold text-gray-900">
                           {parseFloat(product.prix).toLocaleString('fr-FR', {
                             style: 'currency',
-                            currency: 'EUR',
+                            currency: 'XOF',
                           })}
                         </p>
                       </td>
@@ -539,7 +539,7 @@ export default function Products() {
 
               <div className="grid grid-cols-2 gap-4">
                 <Input
-                  label="Price (€) *"
+                  label="Prix (FCFA) *"
                   name="prix"
                   type="number"
                   step="0.01"

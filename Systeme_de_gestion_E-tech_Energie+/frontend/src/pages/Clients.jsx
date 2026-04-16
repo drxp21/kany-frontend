@@ -68,7 +68,7 @@ export default function Clients() {
       setFilteredClients(clientsData);
     } catch (err) {
       console.error('Error fetching clients:', err);
-      setError('Failed to load clients. Please try again.');
+      setError('Échec du chargement des clients. Veuillez réessayer.');
       setClients([]);
       setFilteredClients([]);
     } finally {
@@ -120,15 +120,15 @@ export default function Clients() {
     const errors = {};
 
     if (!formData.prenom.trim()) {
-      errors.prenom = 'First name is required';
+      errors.prenom = 'Le prénom est requis';
     }
 
     if (!formData.nom.trim()) {
-      errors.nom = 'Last name is required';
+      errors.nom = 'Le nom est requis';
     }
 
     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = 'Please enter a valid email address';
+      errors.email = 'Veuillez entrer une adresse email valide';
     }
 
     setFormErrors(errors);
@@ -194,7 +194,7 @@ export default function Clients() {
       await fetchClients();
     } catch (err) {
       console.error('Error saving client:', err);
-      setError(err.response?.data?.message || 'Failed to save client. Please try again.');
+      setError(err.response?.data?.message || 'Échec de l\'enregistrement du client. Veuillez réessayer.');
     } finally {
       setSubmitting(false);
     }
@@ -225,7 +225,7 @@ export default function Clients() {
       setShowDocumentsModal(true);
     } catch (err) {
       console.error('Error fetching client documents:', err);
-      setError('Failed to load client documents.');
+      setError('Échec du chargement des documents du client.');
     }
   };
 
@@ -241,7 +241,7 @@ export default function Clients() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center space-y-4">
           <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-energy-600"></div>
-          <p className="text-gray-600 font-medium">Loading clients...</p>
+          <p className="text-gray-600 font-medium">Chargement des clients...</p>
         </div>
       </div>
     );
@@ -253,14 +253,14 @@ export default function Clients() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Clients</h1>
-          <p className="mt-2 text-gray-600">Manage your client database</p>
+          <p className="mt-2 text-gray-600">Gérez votre base de données clients</p>
         </div>
         <button
           onClick={handleCreate}
           className="bg-gradient-to-r from-energy-500 to-energy-600 text-white px-6 py-3 rounded-xl hover:shadow-lg hover:scale-[1.02] transition-all duration-200 flex items-center space-x-2"
         >
           <Plus className="h-5 w-5" />
-          <span>Add Client</span>
+          <span>Ajouter un Client</span>
         </button>
       </div>
 
@@ -286,7 +286,7 @@ export default function Clients() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
               type="text"
-              placeholder="Search clients by name, email, phone, or address..."
+              placeholder="Rechercher des clients par nom, email, téléphone ou adresse..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200"
@@ -298,7 +298,7 @@ export default function Clients() {
               className="flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-gray-700"
             >
               <RefreshCw className="h-4 w-4" />
-              <span className="text-sm font-medium">Refresh</span>
+              <span className="text-sm font-medium">Actualiser</span>
             </button>
           </div>
         </div>
@@ -311,16 +311,16 @@ export default function Clients() {
             <thead className="bg-gradient-to-r from-gray-50 to-energy-50">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Name
+                  Nom
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Email
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Phone
+                  Téléphone
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  Address
+                  Adresse
                 </th>
                 <th className="px-6 py-4 text-right text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Actions
@@ -332,9 +332,9 @@ export default function Clients() {
                 <tr>
                   <td colSpan={5} className="px-6 py-12 text-center">
                     <Users className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                    <p className="text-gray-500 font-medium">No clients found</p>
+                    <p className="text-gray-500 font-medium">Aucun client trouvé</p>
                     <p className="text-gray-400 text-sm mt-1">
-                      {searchQuery ? 'Try a different search term' : 'Add your first client to get started'}
+                      {searchQuery ? 'Essayez un terme de recherche différent' : 'Ajoutez votre premier client pour commencer'}
                     </p>
                   </td>
                 </tr>
@@ -437,8 +437,8 @@ export default function Clients() {
         {totalPages > 1 && (
           <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
             <div className="text-sm text-gray-600">
-              Showing {(currentPage - 1) * itemsPerPage + 1} to{' '}
-              {Math.min(currentPage * itemsPerPage, filteredClients.length)} of{' '}
+              Affichage de {(currentPage - 1) * itemsPerPage + 1} à{' '}
+              {Math.min(currentPage * itemsPerPage, filteredClients.length)} sur{' '}
               {filteredClients.length} clients
             </div>
             <div className="flex items-center space-x-2">
@@ -498,7 +498,7 @@ export default function Clients() {
             <div className="p-6 border-b border-gray-100">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-bold text-gray-900">
-                  {modalMode === 'create' ? 'Add New Client' : 'Edit Client'}
+                  {modalMode === 'create' ? 'Ajouter un Nouveau Client' : 'Modifier le Client'}
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
@@ -512,22 +512,22 @@ export default function Clients() {
             <form onSubmit={handleSubmit} className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <Input
-                  label="First Name *"
+                  label="Prénom *"
                   name="prenom"
                   value={formData.prenom}
                   onChange={handleInputChange}
                   error={formErrors.prenom}
-                  placeholder="Enter first name"
+                  placeholder="Entrez le prénom"
                   required
                 />
 
                 <Input
-                  label="Last Name *"
+                  label="Nom *"
                   name="nom"
                   value={formData.nom}
                   onChange={handleInputChange}
                   error={formErrors.nom}
-                  placeholder="Enter last name"
+                  placeholder="Entrez le nom"
                   required
                 />
               </div>
@@ -539,34 +539,34 @@ export default function Clients() {
                 value={formData.email}
                 onChange={handleInputChange}
                 error={formErrors.email}
-                placeholder="client@example.com"
-                helperText="Optional"
+                placeholder="client@exemple.com"
+                helperText="Optionnel"
               />
 
               <Input
-                label="Phone"
+                label="Téléphone"
                 name="telephone"
                 type="tel"
                 value={formData.telephone}
                 onChange={handleInputChange}
                 error={formErrors.telephone}
                 placeholder="+33 6 12 34 56 78"
-                helperText="Optional"
+                helperText="Optionnel"
               />
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
-                  Address
+                  Adresse
                 </label>
                 <textarea
                   name="adresse"
                   value={formData.adresse}
                   onChange={handleInputChange}
                   rows={3}
-                  placeholder="Enter client address (optional)"
+                  placeholder="Entrez l'adresse du client (optionnel)"
                   className="w-full px-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-energy-500 focus:border-transparent transition-all duration-200 resize-none"
                 />
-                <p className="mt-1 text-xs text-gray-500">Optional</p>
+                <p className="mt-1 text-xs text-gray-500">Optionnel</p>
               </div>
             </form>
 
@@ -576,7 +576,7 @@ export default function Clients() {
                 onClick={() => setShowModal(false)}
                 className="px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-gray-700 font-medium"
               >
-                Cancel
+                Annuler
               </button>
               <button
                 onClick={handleSubmit}
@@ -586,12 +586,12 @@ export default function Clients() {
                 {submitting ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
-                    <span>Saving...</span>
+                    <span>Enregistrement...</span>
                   </>
                 ) : (
                   <>
                     <Save className="h-4 w-4" />
-                    <span>{modalMode === 'create' ? 'Add Client' : 'Save Changes'}</span>
+                    <span>{modalMode === 'create' ? 'Ajouter' : 'Enregistrer'}</span>
                   </>
                 )}
               </button>
@@ -611,21 +611,21 @@ export default function Clients() {
                   <AlertTriangle className="h-6 w-6 text-red-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">Delete Client</h3>
+                  <h3 className="text-lg font-bold text-gray-900">Supprimer le Client</h3>
                   <p className="text-sm text-gray-600">
-                    Are you sure you want to delete "{deleteConfirm.prenom} {deleteConfirm.nom}"?
+                    Êtes-vous sûr de vouloir supprimer "{deleteConfirm.prenom} {deleteConfirm.nom}" ?
                   </p>
                 </div>
               </div>
               <p className="text-sm text-gray-600 mb-6">
-                This action cannot be undone. All data associated with this client will be permanently removed.
+                Cette action est irréversible. Toutes les données associées à ce client seront définitivement supprimées.
               </p>
               <div className="flex items-center justify-end space-x-3">
                 <button
                   onClick={() => setDeleteConfirm(null)}
                   className="px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-gray-700 font-medium"
                 >
-                  Cancel
+                  Annuler
                 </button>
                 <button
                   onClick={() => handleDelete(deleteConfirm)}
@@ -635,12 +635,12 @@ export default function Clients() {
                   {submitting ? (
                     <>
                       <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white" />
-                      <span>Deleting...</span>
+                      <span>Suppression...</span>
                     </>
                   ) : (
                     <>
                       <Trash2 className="h-4 w-4" />
-                      <span>Delete</span>
+                      <span>Supprimer</span>
                     </>
                   )}
                 </button>
@@ -658,7 +658,7 @@ export default function Clients() {
             <div className="p-6 border-b border-gray-100">
               <div className="flex items-center justify-between">
                 <h2 className="text-xl font-bold text-gray-900">
-                  Client Documents - {selectedClient.prenom} {selectedClient.nom}
+                  Documents du Client - {selectedClient.prenom} {selectedClient.nom}
                 </h2>
                 <button
                   onClick={() => setShowDocumentsModal(false)}
@@ -695,9 +695,9 @@ export default function Clients() {
               ) : (
                 <div className="text-center py-12">
                   <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                  <p className="text-gray-500 font-medium">No documents found</p>
+                  <p className="text-gray-500 font-medium">Aucun document trouvé</p>
                   <p className="text-gray-400 text-sm mt-1">
-                    This client doesn't have any documents yet.
+                    Ce client n'a pas encore de documents.
                   </p>
                 </div>
               )}
@@ -708,7 +708,7 @@ export default function Clients() {
                 onClick={() => setShowDocumentsModal(false)}
                 className="px-6 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-gray-700 font-medium"
               >
-                Close
+                Fermer
               </button>
             </div>
           </div>
